@@ -4,9 +4,9 @@ LLM evaluation with the statistics done properly: every number comes with a
 confidence interval, every comparison with a significance test, and the judge's
 position bias is measured rather than assumed away.
 
-[![CI](https://github.com/akasha-saleem/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/akasha-saleem/llm-eval-harness/actions)
+[![CI](https://github.com/akasha-saleem-dev/llm-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/akasha-saleem-dev/llm-eval-harness/actions)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
-![Tests](https://img.shields.io/badge/tests-71%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-72%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
