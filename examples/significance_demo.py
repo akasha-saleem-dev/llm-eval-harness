@@ -14,6 +14,7 @@ eval look more reliable than it is.
 """
 from __future__ import annotations
 
+import argparse
 import random
 import sys
 from pathlib import Path
@@ -47,7 +48,13 @@ def simulate(n: int, rng: random.Random) -> tuple[list[float], list[float]]:
 TRIALS = 1_000      # a rate estimated from 150 trials has its own wide CI
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--quick", action="store_true",
+                    help="fewer trials, for CI; README numbers are the full run")
+    args = ap.parse_args(argv)
+    trials_budget = 60 if args.quick else TRIALS
+
     print("=" * 78)
     print("A benchmark number without a confidence interval is not a measurement")
     print("=" * 78)
@@ -71,12 +78,12 @@ def main() -> int:
               f"{ci:>22}{r.p_value:>8.3f}{verdict:>15}")
 
     # --- how often does a small eval mislead? ----------------------------
-    print(f"\n  Repeating the whole evaluation {TRIALS} times at each size:\n")
+    print(f"\n  Repeating the whole evaluation {trials_budget} times at each size:\n")
     print(f"  {'n':>7}{'wrong winner':>15}{'falsely significant':>22}"
           f"{'correctly significant':>24}")
     print("  " + "-" * 66)
 
-    trials = TRIALS
+    trials = trials_budget
     for n in (50, 100, 200, 500, 1000, 2000):
         wrong = false_sig = true_sig = 0
         for t in range(trials):

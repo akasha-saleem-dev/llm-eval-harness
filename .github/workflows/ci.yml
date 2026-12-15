@@ -23,4 +23,4 @@ jobs:
       - name: Test
         run: pytest --cov=src/llmeval --cov-report=term-missing
       - name: Significance demo
-        run: python examples/significance_demo.py
+        run: python examples/significance_demo.py --quick

@@ -19,18 +19,32 @@ On 200 examples that difference is well inside the noise, and the next run will
 often reverse it. A benchmark number without an interval is not a measurement.
 
 `python examples/significance_demo.py` — two models whose *true* ability differs by a
-fixed 2 points, evaluated 150 times at each sample size:
+fixed 2 points, evaluated **1,000 times** at each sample size:
 
 | n | picks the wrong winner | falsely significant | correctly significant (power) |
 |------:|---------:|------:|------:|
-|    50 | **25.3%** |  0.0% |  3.3% |
-|   100 | **24.0%** |  0.0% |  4.0% |
-|   500 |     10.7% |  0.0% | 27.3% |
-| 2,000 |      0.0% |  0.0% | 72.7% |
+|    50 | **28.8%** |  0.6% |  2.6% |
+|   100 | **25.6%** |  0.1% |  5.4% |
+|   200 | **18.3%** |  0.4% |  8.3% |
+|   500 |     10.7% |  0.0% | 22.7% |
+| 1,000 |      3.2% |  0.0% | 42.3% |
+| 2,000 |      0.6% |  0.0% | 69.9% |
 
-**At n=50 the headline number names the wrong model a quarter of the time.** The
-permutation test never produces a false positive, but at small n it has almost no
-power — it correctly refuses to call a winner it cannot see.
+**At n=50 the headline number names the wrong model nearly a third of the time.** At
+n=200 — the size this page opened by criticising — it is still wrong 18% of the time
+and has 8% power. The permutation test is well calibrated: false positives stay at or
+under 0.6% against a nominal 5%, so when it does call a winner you can believe it. It
+simply has almost no power at small n, and correctly refuses to call a winner it
+cannot see.
+
+### The demo caught itself
+
+This ran 150 trials per size before it ran 1,000, and at 150 the "falsely significant"
+column was **0.0% at every size** — a clean, wrong result. False positives here occur
+at well under 1%, so 150 trials cannot resolve them: the expected count was under one.
+The demo's own measurement of its own error rate was underpowered, which is precisely
+the failure it exists to warn about. It now runs 1,000 trials, and `--quick` (60
+trials) is reserved for CI, where the point is only that the code executes.
 
 A single run at each size, showing the interval doing its job:
 
