@@ -16,14 +16,26 @@ from dataclasses import dataclass
 
 
 def mean(xs: list[float]) -> float:
-    return sum(xs) / len(xs) if xs else 0.0
+    """Exactly-rounded mean.
+
+    math.fsum rather than sum() is not pedantry here. Before Python 3.12 the
+    builtin sum() accumulated floats naively, so the mean of thirty copies of
+    0.4 came out as 0.4000000000000002 instead of 0.4. That residue is
+    meaningless on its own, but stddev squares it into a variance of 2.9e-32
+    where the true variance is exactly zero -- and cohens_d_paired then
+    divides by it and reports an effect size of 2.4e15 instead of infinity.
+    The CI matrix caught exactly that: the same test passed on 3.12 and
+    failed on 3.10 and 3.11. fsum removes the version dependence and makes
+    the degenerate cases land on the values the guards below are written for.
+    """
+    return math.fsum(xs) / len(xs) if xs else 0.0
 
 
 def stddev(xs: list[float]) -> float:
     if len(xs) < 2:
         return 0.0
     m = mean(xs)
-    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+    return math.sqrt(math.fsum((x - m) ** 2 for x in xs) / (len(xs) - 1))
 
 
 def standard_error(xs: list[float]) -> float:

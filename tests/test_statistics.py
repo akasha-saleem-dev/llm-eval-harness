@@ -96,6 +96,24 @@ def test_constant_difference_is_an_infinite_effect_not_zero():
     assert cohens_d_paired([0.5] * 30, [0.9] * 30) == -math.inf
 
 
+def test_constant_data_has_exactly_zero_spread():
+    """The guard above is an equality test against zero, so the spread of a
+    constant list has to be exactly 0.0 and not 1.7e-16.
+
+    Naive float accumulation does not give that. sum([0.4] * 30) is
+    12.000000000000005 when it is added up left to right, the mean comes out
+    one ulp high, and every squared deviation becomes a small positive
+    number. Python 3.12 made the builtin sum() compensate, which is why this
+    silently held there and broke on 3.10 and 3.11 until mean() and stddev()
+    were moved onto math.fsum.
+    """
+    from llmeval.statistics import mean, stddev
+    for value in (0.1, 0.4, 1.0 / 3.0, 0.07, 123.456):
+        xs = [value] * 30
+        assert mean(xs) == value
+        assert stddev(xs) == 0.0
+
+
 def test_identical_scores_are_genuinely_zero_effect():
     assert cohens_d_paired([0.7] * 10, [0.7] * 10) == 0.0
 
