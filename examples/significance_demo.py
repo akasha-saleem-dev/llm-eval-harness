@@ -44,6 +44,9 @@ def simulate(n: int, rng: random.Random) -> tuple[list[float], list[float]]:
     return a, b
 
 
+TRIALS = 1_000      # a rate estimated from 150 trials has its own wide CI
+
+
 def main() -> int:
     print("=" * 78)
     print("A benchmark number without a confidence interval is not a measurement")
@@ -68,13 +71,13 @@ def main() -> int:
               f"{ci:>22}{r.p_value:>8.3f}{verdict:>15}")
 
     # --- how often does a small eval mislead? ----------------------------
-    print("\n  Repeating the whole evaluation 150 times at each size:\n")
+    print(f"\n  Repeating the whole evaluation {TRIALS} times at each size:\n")
     print(f"  {'n':>7}{'wrong winner':>15}{'falsely significant':>22}"
           f"{'correctly significant':>24}")
     print("  " + "-" * 66)
 
-    trials = 150
-    for n in (50, 100, 500, 2000):
+    trials = TRIALS
+    for n in (50, 100, 200, 500, 1000, 2000):
         wrong = false_sig = true_sig = 0
         for t in range(trials):
             rng = random.Random(100_000 + t * 31 + n)
