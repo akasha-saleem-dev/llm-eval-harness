@@ -3,14 +3,18 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Callable
 
-from .judges import Judge, JudgeResult, Rubric, judge_pairwise, position_bias_rate, win_rate
+from .judges import Judge, JudgeResult, judge_pairwise, position_bias_rate, win_rate
 from .metrics import METRICS, length_stats, refusal_rate
 from .statistics import (
-    ComparisonResult, ConfidenceInterval, bootstrap_ci, compare_models, mean,
+    ComparisonResult,
+    ConfidenceInterval,
+    bootstrap_ci,
+    compare_models,
+    mean,
 )
 
 
@@ -59,7 +63,7 @@ class EvalRun:
         order = [p.example_id for p in self.predictions]
         out: dict[str, dict[str, list[float]]] = {}
         for metric, scores in self.scores.items():
-            for eid, score in zip(order, scores):
+            for eid, score in zip(order, scores, strict=True):
                 cat = cats.get(eid, "general")
                 out.setdefault(cat, {}).setdefault(metric, []).append(score)
         return {c: {m: mean(s) for m, s in d.items()} for c, d in out.items()}

@@ -55,7 +55,8 @@ def main() -> int:
 
     hdr = (f"{'n':>7}{'A':>8}{'B':>8}{'diff':>8}"
            f"{'95% CI of diff':>22}{'p':>8}{'verdict':>15}")
-    print(hdr); print("-" * len(hdr))
+    print(hdr)
+    print("-" * len(hdr))
 
     for n in (50, 100, 500, 2000, 10000):
         rng = random.Random(n)
@@ -92,7 +93,7 @@ def main() -> int:
         print(f"  {n:>7}{wrong / trials:>14.1%}{false_sig / trials:>21.1%}"
               f"{true_sig / trials:>23.1%}")
 
-    print(f"\n  At n=50 a two-point true difference picks the wrong winner")
+    print("\n  At n=50 a two-point true difference picks the wrong winner")
     print("  often enough that the headline number is close to a coin flip.")
     print(f"\n  Detecting an effect this small (d=0.1) needs roughly "
           f"{required_sample_size(0.1):,} paired examples.")

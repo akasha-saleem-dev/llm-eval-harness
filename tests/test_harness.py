@@ -1,11 +1,18 @@
 import pytest
 
 from llmeval import (
-    EvalExample, HeuristicJudge, check_regression, exact_match, length_stats,
-    refusal_rate, rouge_l, run_eval, run_pairwise_eval, token_f1,
+    EvalExample,
+    HeuristicJudge,
+    check_regression,
+    exact_match,
+    length_stats,
+    refusal_rate,
+    rouge_l,
+    run_eval,
+    run_pairwise_eval,
+    token_f1,
 )
 from llmeval.metrics import contains_answer, get_metric, ngram_overlap
-
 
 DATASET = [
     EvalExample("q1", "What is the capital of France?", "Paris", "geography"),

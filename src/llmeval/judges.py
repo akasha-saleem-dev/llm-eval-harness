@@ -68,7 +68,7 @@ class Rubric:
     criteria: list[RubricCriterion] = field(default_factory=list)
 
     def add(self, name: str, description: str, weight: float = 1.0,
-            scale: int = 5) -> "Rubric":
+            scale: int = 5) -> Rubric:
         self.criteria.append(RubricCriterion(name, description, weight, scale))
         return self
 

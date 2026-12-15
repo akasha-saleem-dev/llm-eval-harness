@@ -1,8 +1,13 @@
 import pytest
 
 from llmeval import (
-    bootstrap_ci, cohens_d_paired, cohens_kappa, compare_models,
-    interpret_kappa, paired_permutation_test, required_sample_size,
+    bootstrap_ci,
+    cohens_d_paired,
+    cohens_kappa,
+    compare_models,
+    interpret_kappa,
+    paired_permutation_test,
+    required_sample_size,
 )
 
 
@@ -127,7 +132,7 @@ def test_kappa_corrects_for_imbalanced_agreement():
     """Two raters who almost always say 'pass' agree by luck, not skill."""
     a = ["pass"] * 95 + ["fail"] * 5
     b = ["pass"] * 90 + ["fail"] * 5 + ["pass"] * 5
-    raw_agreement = sum(1 for x, y in zip(a, b) if x == y) / len(a)
+    raw_agreement = sum(1 for x, y in zip(a, b, strict=True) if x == y) / len(a)
     k = cohens_kappa(a, b)
     assert raw_agreement > 0.85
     assert k < raw_agreement      # chance correction bites

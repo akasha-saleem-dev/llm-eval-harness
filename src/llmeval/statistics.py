@@ -48,7 +48,7 @@ class ConfidenceInterval:
     def contains(self, value: float) -> bool:
         return self.lower <= value <= self.upper
 
-    def overlaps(self, other: "ConfidenceInterval") -> bool:
+    def overlaps(self, other: ConfidenceInterval) -> bool:
         return not (self.upper < other.lower or other.upper < self.lower)
 
     def __str__(self) -> str:
@@ -123,7 +123,7 @@ def paired_permutation_test(scores_a: list[float], scores_b: list[float], *,
     if not scores_a:
         return 1.0
 
-    diffs = [a - b for a, b in zip(scores_a, scores_b)]
+    diffs = [a - b for a, b in zip(scores_a, scores_b, strict=True)]
     observed = abs(mean(diffs))
     if observed == 0:
         return 1.0
@@ -156,7 +156,7 @@ def cohens_d_paired(scores_a: list[float], scores_b: list[float]) -> float:
     """
     if len(scores_a) != len(scores_b) or not scores_a:
         return 0.0
-    diffs = [a - b for a, b in zip(scores_a, scores_b)]
+    diffs = [a - b for a, b in zip(scores_a, scores_b, strict=True)]
     m = mean(diffs)
     sd = stddev(diffs)
     if sd > 0:
@@ -182,7 +182,7 @@ def compare_models(scores_a: list[float], scores_b: list[float], *,
     if len(scores_a) != len(scores_b):
         raise ValueError("compare_models requires paired scores of equal length")
 
-    diffs = [a - b for a, b in zip(scores_a, scores_b)]
+    diffs = [a - b for a, b in zip(scores_a, scores_b, strict=True)]
     p = paired_permutation_test(scores_a, scores_b, seed=seed,
                                 n_permutations=n_permutations)
     return ComparisonResult(
@@ -225,7 +225,7 @@ def cohens_kappa(rater_a: list, rater_b: list) -> float:
         return 0.0
 
     n = len(rater_a)
-    observed = sum(1 for a, b in zip(rater_a, rater_b) if a == b) / n
+    observed = sum(1 for a, b in zip(rater_a, rater_b, strict=True) if a == b) / n
 
     labels = set(rater_a) | set(rater_b)
     expected = sum(
